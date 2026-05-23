@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Todo App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h1>Todo List App</h1>
+    <p class="subtitle">Add, edit, complete and manage your daily tasks.</p>
+ <!-- INPUT ROW -->
+    <div class="top-row">
+      <div class="search-box">
+        <i class="fa-solid fa-pen search-icon"></i>
+        <input type="text" id="taskInput" placeholder="Create a new todo...">
+        <p id="errorMessage" class="error-message"></p>
+
+      </div>
+      <button class="add-btn" onclick="addTask()">
+        <i class="fa-solid fa-plus"></i>Add
+      </button>
+    </div>
+
+    <!-- VALIDATION MESSAGE -->
+    <p id="errorMessage" class="error-message"></p>
+
+    <!-- SECOND ROW -->
+    <div class="second-row">
+      <div class="search-task">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search ..." onkeyup="searchTask()">
+        <button class="clear-btn" onclick="clearInput()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterTasks('all')">
+          <i class="fa-solid fa-list"></i>
+          All
+        </button>
+
+        <button class="filter-btn" onclick="filterTasks('completed')">
+          <i class="fa-solid fa-check"></i>
+          Completed
+        </button>
+
+        <button class="filter-btn" onclick="filterTasks('pending')">
+          <i class="fa-solid fa-clock"></i>
+          Pending
+        </button>
+      </div>
+    </div>
+
+    <!-- Task List -->
+    <div id="taskList"></div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-item">
+        <i class="fa-regular fa-clipboard"></i>
+        <span id="totalTasks">Total Tasks: 0</span>
+      </div>
+      <div class="footer-item">
+        <i class="fa-regular fa-circle-check"></i>
+        <span id="completedTasks">Completed: 0</span>
+      </div>
+      <div class="footer-item">
+        <i class="fa-regular fa-clock"></i>
+        <span id="pendingTasks">Pending: 0</span>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
